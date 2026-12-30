@@ -18,10 +18,11 @@ const mark=()=>{const c=here(),u=[...parts].reverse().find(p=>p.getBoundingClien
   head.style.background={1:'#131c25',2:'#263f50',3:'#d3dddf',4:'#eceeea'}[t]};
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);
 
-// 강조 문장: 화면에 들어올 때 조용히 나타난다
-const vow=$('.vow');
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){vow.classList.add('wait');
-  const seen=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){vow.classList.remove('wait');seen.disconnect()}},{rootMargin:'0px 0px -20% 0px'});seen.observe(vow)}
+// 강조 문장과 사진: 그 자리까지 내려오면 조용히 나타난다. 사진은 다 불러온 뒤에
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const seen=new IntersectionObserver(es=>es.forEach(({isIntersecting:on,target:t})=>{if(!on)return;seen.unobserve(t);
+    (t.decode?t.decode().catch(()=>{}):Promise.resolve()).then(()=>t.classList.remove('wait'))}),{rootMargin:'0px 0px -20% 0px'});
+  $$('.vow,main img').forEach(e=>{e.classList.add('wait');seen.observe(e)})}
 
 // 문의 창
 const KEY='04ae3ff5-67fd-4751-8bd2-2a6717a1c218';
