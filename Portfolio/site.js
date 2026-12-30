@@ -24,6 +24,16 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     (t.decode?t.decode().catch(()=>{}):Promise.resolve()).then(()=>t.classList.remove('wait'))}),{rootMargin:'0px 0px -20% 0px'});
   $$('.vow,main img').forEach(e=>{e.classList.add('wait');seen.observe(e)})}
 
+// 배경 음악: 누른 사람에게만. 누르기 전에는 파일을 받지도 않는다
+const snd=$('.snd');let bgm,fade;
+const vol=to=>{clearInterval(fade);fade=setInterval(()=>{const d=to-bgm.volume;if(Math.abs(d)<.02){bgm.volume=to;clearInterval(fade);if(!to)bgm.pause()}else bgm.volume+=Math.sign(d)*.02},50)};
+const show=on=>{snd.setAttribute('aria-pressed',on);snd.title=on?'배경 음악 끄기':'배경 음악 켜기'};
+const playing=()=>snd.getAttribute('aria-pressed')==='true';
+const play=()=>bgm.play().then(()=>{if(playing())vol(.45)}).catch(()=>{if(!document.hidden)show(false)});
+snd.onclick=()=>{if(!bgm){bgm=new Audio('bgm.mp3');bgm.loop=true;bgm.volume=0}
+  const on=!playing();show(on);on?play():vol(0)};
+document.addEventListener('visibilitychange',()=>{if(!bgm||!playing())return;if(document.hidden){clearInterval(fade);bgm.pause()}else play()});
+
 // 문의 창
 const KEY='04ae3ff5-67fd-4751-8bd2-2a6717a1c218';
 let busy=false;
