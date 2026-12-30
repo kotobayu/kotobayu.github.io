@@ -1,4 +1,5 @@
 @font-face{font-family:Batang;src:url(f/batang.woff2);font-display:swap}
+@font-face{font-family:BatangB;src:url(f/batangb.woff2);font-weight:700;font-display:swap}
 @font-face{font-family:Myung;src:url(f/myung.woff2);font-display:swap}
 @font-face{font-family:En;src:url(f/en.woff2);unicode-range:U+41-5A,U+5F,U+61-7A;font-display:swap}
 @font-face{font-family:Shippori;src:url(f/shippori.woff2);font-display:swap}
@@ -62,7 +63,8 @@ h2{font-size:17px}
 .big h3{font-size:clamp(44px,8vw,104px)!important;line-height:1.3!important}
 summary{list-style:none;cursor:pointer;display:block}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"펼쳐 읽기";display:inline-block;margin-top:12px;font-size:15px;line-height:32px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+summary::after{content:"펼쳐 읽기";display:inline-block;margin-top:12px;color:var(--ink);font:700 18px/40px BatangB,Batang,serif;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+summary:hover::after{text-decoration-thickness:3px}
 [open]>summary::after{content:"접기"}
 details>p{max-width:25em;margin-top:20px}
 details>p.src{margin-top:12px}
