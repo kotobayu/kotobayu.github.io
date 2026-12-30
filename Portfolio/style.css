@@ -146,7 +146,7 @@ h2.en{font-size:32px;line-height:1.5}
   [data-v=b] .film img,[data-v=b] .clip img{width:78%;margin-left:auto}
   header nav{gap:10px}h2.en{font-size:26px}
 }
-.n{display:inline-block}
+.n,.k{display:inline-block}
 .stage{display:grid}
 .word{grid-area:1/1;transition:opacity 1.8s ease,visibility 1.8s}
 .word.off{opacity:0;visibility:hidden}
