@@ -4,8 +4,8 @@ const head=$('header'),dlg=$('#dlg'),form=$('form'),done=$('.done');
 
 // kotoba_ryu: 두 편이 10초마다 천천히 바뀐다. 직접 고르면 멈춘다
 const ids=['w1','w2'];let now=0,picked=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const word=i=>{now=i;ids.forEach((id,n)=>{const w=$('#'+id);w.classList.toggle('off',n!==i);w.inert=n!==i});$$('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===ids[i]))};
-$$('[data-w]').forEach(b=>b.onclick=()=>{picked=true;word(ids.indexOf(b.dataset.w))});word(0);
+const word=i=>{now=i;ids.forEach((id,n)=>{const w=$('#'+id);w.classList.toggle('off',n!==i);w.inert=n!==i});$$('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===ids[i]));$('#nth').textContent=i+1};
+$$('[data-w]').forEach(b=>b.onclick=()=>{picked=true;word(ids.indexOf(b.dataset.w))});$('.next').onclick=()=>{picked=true;word((now+1)%ids.length)};word(0);
 setInterval(()=>{const s=$('.stage');if(picked||document.hidden||s.matches(':hover,:focus-within'))return;word((now+1)%ids.length)},10000);
 
 // 지금 보는 곳
@@ -26,7 +26,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){vow.classList.add('wa
 // 문의 창
 const KEY='04ae3ff5-67fd-4751-8bd2-2a6717a1c218';
 let busy=false;
-const captcha=()=>{if(!KEY||$('#cap'))return;const s=document.createElement('script');s.id='cap';s.src='https://web3forms.com/client/script.js';s.async=true;document.body.append(s)};
+const captcha=()=>{if($('#cap'))return;const s=document.createElement('script');s.id='cap';s.src='https://web3forms.com/client/script.js';s.async=true;document.body.append(s)};
 const fail=t=>{const f=$('#fail');f.textContent=t;f.hidden=!t};
 const send=async()=>{
   if(!KEY){fail('아직 문의를 받을 준비가 되지 않았습니다.');return false}

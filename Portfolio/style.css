@@ -27,7 +27,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:clamp
 header a{display:flex;align-items:center;height:44px;text-decoration:none;white-space:nowrap}
 nav{display:flex;gap:inherit;margin-left:auto}
 nav a:hover,nav a.on{text-decoration:underline;text-decoration-thickness:1px}
-.ask{background:var(--acc);color:var(--accink);height:44px;padding:0 20px;white-space:nowrap}
+.ask{background:var(--acc);color:var(--accink);height:44px;padding:0 20px;white-space:nowrap;border-radius:12px}
 
 #top{min-height:calc(100svh - 64px);padding:var(--g);display:flex;position:relative}
 h1{line-height:1.5}
@@ -44,6 +44,11 @@ h1 span{display:block}
 #kotoba{padding:clamp(96px,18vh,200px) var(--g)}
 h2{font-size:17px}
 .intro p{color:var(--soft)}
+.line{display:flex;flex-wrap:wrap;align-items:center;column-gap:28px}
+.next{display:flex;align-items:center;height:44px;padding:0 8px;margin-left:-8px;white-space:pre;font-variant-numeric:tabular-nums}
+.next i{width:9px;height:9px;margin-left:12px;border:solid;border-width:1.5px 1.5px 0 0;rotate:45deg;transition:translate .2s ease}
+.next:hover i{translate:4px 0}
+@media(max-width:700px){.line{column-gap:12px}.next i{margin-left:8px}}
 .jp{line-height:1.3}
 .say{display:grid;gap:20px;justify-items:start}
 .say h3{font-size:24px;line-height:1.6}
@@ -100,7 +105,7 @@ input:not([type=checkbox]),textarea{width:100%;font:16px/1.7 Batang,var(--jp),se
 .btns{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
 .btns button{min-width:64px;height:44px}
 .btns button:not(.ask){text-align:left}
-.trap{position:absolute;left:-9999px}.h-captcha:not(:empty){margin-top:12px}
+.trap{position:absolute;left:-9999px}
 .done{outline:0}.done .src{margin-top:16px}
 
 
@@ -207,6 +212,7 @@ footer{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
 input:not([type=checkbox]):focus-visible,textarea:focus-visible{outline:0;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 .side img,.mentor img{width:100%;max-width:560px}.mentor img{margin-top:32px}
 @media(max-width:700px){dialog[open]{margin:auto 0 0}}
+.h-captcha:not(:empty){margin-top:12px}
 [data-v=b] .lost{min-height:100svh;padding:var(--g);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;background:#1d2f3d;color:#eef0ec}
 [data-v=b] .lost h1{writing-mode:horizontal-tb;white-space:normal;letter-spacing:0;word-spacing:0;font-size:clamp(24px,4vw,40px)}
 .lost a{line-height:44px}
