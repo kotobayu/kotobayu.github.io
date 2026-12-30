@@ -71,7 +71,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"펼쳐 읽기";display:inline-block;margin-top:12px;color:var(--ink);font:700 18px/40px BatangB,Batang,serif;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
 summary:hover::after{text-decoration-thickness:3px}
 [open]>summary::after{content:"접기"}
-details>p{max-width:25em;margin-top:20px}
+details>p{max-width:25em;margin-top:20px}.pickbook>p{max-width:32em}
 details>p.src{margin-top:12px}
 .clip a{display:inline-block;line-height:44px;margin-top:8px}
 [data-v=b] #works{padding-top:46vh;background:linear-gradient(#34566a,#c4d2d6 40vh,#eceeea 75%);display:grid;row-gap:clamp(96px,13vw,176px)}
