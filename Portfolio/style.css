@@ -41,7 +41,7 @@ h1 span{display:block}
 [data-v=b] h1 span+span{margin-top:2.2em}
 [data-v=b] .name{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.3em;align-self:flex-end}
 @media(prefers-reduced-motion:no-preference){
-  h1{animation:in 1.6s ease-out both}.name{animation:in 1.4s 1.2s ease-out both}header nav,header .snd,header .ask{animation:in 1.2s 2.2s ease-out both}
+  h1{animation:in 1.6s ease-out both}.name{animation:in 1.4s 1.2s ease-out both}
 }
 @keyframes in{from{opacity:0}}
 
