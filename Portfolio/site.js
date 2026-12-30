@@ -26,23 +26,21 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){vow.classList.add('wa
 // 문의 창
 const KEY='04ae3ff5-67fd-4751-8bd2-2a6717a1c218';
 let busy=false;
-const captcha=()=>{if($('#cap'))return;const s=document.createElement('script');s.id='cap';s.src='https://web3forms.com/client/script.js';s.async=true;document.body.append(s)};
 const fail=t=>{const f=$('#fail');f.textContent=t;f.hidden=!t};
 const send=async()=>{
   if(!KEY){fail('아직 문의를 받을 준비가 되지 않았습니다.');return false}
-  const how=$('#how').value.trim(),token=$('[name=h-captcha-response]',form)?.value;
-  if(!token){fail('사람인지 확인하는 칸을 눌러 주세요.');return false}
-  const d={access_key:KEY,subject:'사이트에서 온 문의',from_name:'유창원 사이트',name:$('#who').value.trim(),message:$('#what').value.trim(),contact:how,'h-captcha-response':token};
+  const how=$('#how').value.trim();
+  const d={access_key:KEY,subject:'사이트에서 온 문의',from_name:'유창원 사이트',name:$('#who').value.trim(),message:$('#what').value.trim(),contact:how};
   if(/^\S+@\S+\.\S+$/.test(how))d.email=how;
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d),signal:AbortSignal.timeout(15000)});
     if(r.ok&&(await r.json()).success)return true}catch{}
-  self.hcaptcha?.reset?.();fail('보내지 못했습니다. 쓰신 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요.');return false};
+  fail('보내지 못했습니다. 쓰신 내용은 그대로 있으니 잠시 뒤 다시 눌러 주세요.');return false};
 const names=['who','what','how','yes'];
 const miss=id=>{const e=$('#'+id),bad=e.type==='checkbox'?!e.checked:!e.value.trim(),m=(e.closest('.ok')||e).nextElementSibling;m.hidden=!bad;e.setAttribute('aria-invalid',bad);return bad};
 names.forEach(id=>$('#'+id).addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')miss(id)}));
 const veil=$('.veil'),behind=[head,$('main'),$('.skip')];let from;
 const shut=()=>{dlg.close();veil.hidden=true;behind.forEach(e=>e.inert=false);from?.focus()};
-$$('[data-ask]').forEach(b=>b.onclick=()=>{from=b;form.hidden=false;done.hidden=true;behind.forEach(e=>e.inert=true);veil.hidden=false;dlg.show();captcha()});
+$$('[data-ask]').forEach(b=>b.onclick=()=>{from=b;form.hidden=false;done.hidden=true;behind.forEach(e=>e.inert=true);veil.hidden=false;dlg.show()});
 $$('[data-close]').forEach(b=>b.onclick=shut);
 veil.onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open)shut()});
 form.onsubmit=async e=>{e.preventDefault();if(busy)return;fail('');

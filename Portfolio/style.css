@@ -212,7 +212,6 @@ footer{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
 input:not([type=checkbox]):focus-visible,textarea:focus-visible{outline:0;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 .side img,.mentor img{width:100%;max-width:560px}.mentor img{margin-top:32px}
 @media(max-width:700px){dialog[open]{margin:auto 0 0}}
-.h-captcha:not(:empty){margin-top:12px}
 [data-v=b] .lost{min-height:100svh;padding:var(--g);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;background:#1d2f3d;color:#eef0ec}
 [data-v=b] .lost h1{writing-mode:horizontal-tb;white-space:normal;letter-spacing:0;word-spacing:0;font-size:clamp(24px,4vw,40px)}
 .lost a{line-height:44px}
