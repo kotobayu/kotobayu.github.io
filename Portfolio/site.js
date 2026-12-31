@@ -2,8 +2,8 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
 const head=$('header'),dlg=$('#dlg'),form=$('form'),done=$('.done');
 
-// kotoba_ryu: 두 편이 10초마다 천천히 바뀐다. 직접 고르면 멈춘다
-const ids=['w1','w2'];let now=0,picked=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// kotoba_ryu: 세 편이 10초마다 천천히 바뀐다. 직접 고르면 멈춘다
+const ids=['w1','w2','w3'];let now=0,picked=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const word=i=>{now=i;ids.forEach((id,n)=>{const w=$('#'+id);w.classList.toggle('off',n!==i);w.inert=n!==i});$$('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===ids[i]));$('#nth').textContent=i+1};
 $$('[data-w]').forEach(b=>b.onclick=()=>{picked=true;word(ids.indexOf(b.dataset.w))});$('.next').onclick=()=>{picked=true;word((now+1)%ids.length)};word(0);
 setInterval(()=>{const s=$('.stage');if(picked||document.hidden||s.matches(':hover,:focus-within'))return;word((now+1)%ids.length)},10000);
