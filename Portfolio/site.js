@@ -20,9 +20,10 @@ addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);
 
 // 강조 문장과 사진: 그 자리까지 내려오면 조용히 나타난다. 사진은 다 불러온 뒤에
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const seen=new IntersectionObserver(es=>es.forEach(({isIntersecting:on,target:t})=>{if(!on)return;seen.unobserve(t);
-    (t.decode?t.decode().catch(()=>{}):Promise.resolve()).then(()=>t.classList.remove('wait'))}),{rootMargin:'0px 0px -20% 0px'});
-  $$('.vow,main img').forEach(e=>{e.classList.add('wait');seen.observe(e)})}
+  const see=m=>new IntersectionObserver((es,seen)=>es.forEach(({isIntersecting:on,target:t})=>{if(!on)return;seen.unobserve(t);
+    (t.decode?t.decode().catch(()=>{}):Promise.resolve()).then(()=>t.classList.remove('wait'))}),{rootMargin:m});
+  const seen=see('0px 0px -20% 0px'),soon=see('0px'); // 책 그림은 화면에 들어오자마자
+  $$('.vow,main img').forEach(e=>{e.classList.add('wait');(e.closest('.pickbook')?soon:seen).observe(e)})}
 
 // 배경 음악: 누른 사람에게만. 누르기 전에는 파일을 받지도 않는다
 const snd=$('.snd');let bgm,fade;
